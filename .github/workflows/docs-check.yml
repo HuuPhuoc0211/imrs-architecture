@@ -1,0 +1,63 @@
+
+name: Documentation Quality Check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  docs-check:
+    name: Check Documentation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install markdownlint
+        run: npm install -g markdownlint-cli
+
+      - name: Check Markdown files
+        run: markdownlint "**/*.md" --ignore node_modules
+
+      - name: Check ADR structure
+        shell: bash
+        run: |
+          set -e
+
+          for file in adr/*.md; do
+            echo "Checking $file"
+
+            grep -qi '^# ADR-' "$file"
+            grep -qi '^## Status' "$file"
+            grep -qi '^## Context' "$file"
+            grep -qi '^## Decision' "$file"
+            grep -qi '^## Consequences' "$file"
+          done
+
+          echo "All ADR files have the required structure."
+
+      - name: Scan for potential secrets
+        shell: bash
+        run: |
+          set -e
+
+          if grep -RInE \
+            --exclude-dir=.git \
+            --exclude='docs-check.yml' \
+            '(API_KEY|SECRET_KEY|PASSWORD|ACCESS_TOKEN)[[:space:]]*=[[:space:]]*["\x27][^"\x27]{8,}' \
+            .; then
+            echo "Potential secret detected. Please review the matched files."
+            exit 1
+          else
+            echo "No potential secrets detected by this basic pattern scan."
+          fi

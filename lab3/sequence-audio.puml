@@ -1,0 +1,51 @@
+@startuml
+title LAB 3 - Asynchronous Audio Processing
+autonumber
+
+actor Doctor as Doc
+boundary "API Gateway" as Gateway
+queue "Audio Queue\n(RabbitMQ)" as MQ
+control "STT Worker\n(Python + Whisper)" as Worker
+database "Database\n(PostgreSQL)" as DB
+
+== Upload audio ==
+
+Doc -> Gateway : POST /audio/upload (file.wav)
+activate Gateway
+
+Gateway -> MQ : Publish audio_uploaded event
+activate MQ
+
+MQ --> Gateway : Acknowledge
+deactivate MQ
+
+Gateway --> Doc : 202 Accepted (Processing)
+deactivate Gateway
+
+note over Doc, DB
+  The doctor receives the acknowledgment
+  before speech-to-text processing finishes.
+end note
+
+== Background processing ==
+
+MQ -> Worker : Deliver audio task
+activate Worker
+
+Worker -> Worker : Execute Whisper STT inference
+
+Worker -> DB : Save transcription text
+activate DB
+
+DB --> Worker : Save successful
+deactivate DB
+
+Worker --> MQ : Acknowledge task completed
+deactivate Worker
+
+note over Worker, DB
+  The transcription is saved
+  after background processing.
+end note
+
+@enduml

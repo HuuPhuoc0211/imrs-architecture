@@ -1,0 +1,26 @@
+@startuml
+title LAB 3 - Component and Connector View
+
+left to right direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+actor "Doctor" as Doctor
+
+component "Webclient\n(Browser)" as Webclient
+component "API Gateway\n(Reverse Proxy)" as Gateway
+queue "Message Queue\n(RabbitMQ)" as MQ
+component "Transcription Worker\n(Python Service)" as Worker
+database "Database\n(PostgreSQL)" as DB
+
+Doctor --> Webclient : Upload audio file
+
+Webclient --> Gateway : HTTP/REST\nPOST /audio/upload
+
+Gateway --> MQ : AMQP\nPublish audio_uploaded
+
+MQ --> Worker : AMQP\nDeliver audio task
+
+Worker --> DB : SQL\nSave transcription
+
+@enduml

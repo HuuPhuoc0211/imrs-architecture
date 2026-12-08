@@ -1,0 +1,27 @@
+@startuml
+title RecordParser Class Diagram
+
+skinparam classAttributeIconSize 0
+
+class PatientRecord {
+    - recordId: String
+    - rawText: String
+    - uploadedAt: DateTime
+    + getSanitizedText(): String
+}
+
+class RecordParser {
+    - extractionEngine: String
+    + parseRecord(record: PatientRecord): MedicalEntities
+}
+
+class MedicalEntities {
+    - entitiesList: List<String>
+    - confidenceScores: Map<String, float>
+    + exportToJSON(): String
+}
+
+RecordParser ..> PatientRecord : uses
+RecordParser ..> MedicalEntities : creates
+
+@enduml

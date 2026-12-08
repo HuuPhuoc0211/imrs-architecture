@@ -1,0 +1,63 @@
+@startuml
+title MVC + ViewModel - Intelligent Medical Record System (IMRS)
+
+left to right direction
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Doctor" as Doctor
+
+package "View" {
+  [Medical Record UI] as RecordView
+  [AI Chat UI] as ChatView
+}
+
+package "Controller" {
+  [MedicalRecordController] as RecordController
+  [QueryController] as QueryController
+}
+
+package "ViewModel" {
+  [MedicalRecordViewModel] as RecordVM
+  [AIQueryViewModel] as QueryVM
+}
+
+package "Model" {
+  [PatientRecord] as PatientRecord
+  [RecordParser] as RecordParser
+  [PIIRedactor] as PIIRedactor
+  [QueryOrchestrator] as QueryOrchestrator
+  [RelationalDBConnector] as RelationalDB
+  [VectorDBConnector] as VectorDB
+}
+
+database "PostgreSQL" as PostgreSQL
+database "Qdrant" as Qdrant
+
+Doctor --> RecordView
+Doctor --> ChatView
+
+RecordView --> RecordController : User actions
+ChatView --> QueryController : Submit query
+
+RecordController --> RecordVM : Prepare record data
+QueryController --> QueryVM : Prepare query result
+
+RecordVM --> PatientRecord : Read record data
+QueryVM --> QueryOrchestrator : Process query
+
+RecordController --> RecordParser : Parse uploaded record
+RecordParser --> PIIRedactor : Redact PII
+RecordParser --> RelationalDB : Save extracted data
+
+QueryOrchestrator --> RelationalDB : Read records
+QueryOrchestrator --> VectorDB : Semantic search
+
+RelationalDB --> PostgreSQL : SQL
+VectorDB --> Qdrant : Vector query
+
+RecordVM --> RecordView : Display record data
+QueryVM --> ChatView : Display AI response
+
+@enduml

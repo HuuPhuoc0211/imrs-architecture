@@ -1,0 +1,51 @@
+
+@startuml LLM_Failure_Sequence
+
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+actor Doctor
+participant "IMRS Backend" as API
+participant "Circuit Breaker" as CB
+participant "Primary LLM" as Primary
+participant "Fallback LLM" as Backup
+
+Doctor -> API : Submit question
+API -> CB : Process request
+
+note over CB : State: CLOSED
+
+CB -> Primary : Send inference request
+Primary --> CB : Timeout
+
+CB -> Primary : Limited retry
+Primary --> CB : Timeout again
+
+CB -> CB : Failure threshold reached
+CB -> CB : CLOSED -> OPEN
+
+note over CB : OPEN - Stop calling Primary LLM
+
+CB -> Backup : Send fallback request
+Backup --> CB : Return answer
+
+CB --> API : Return fallback result
+API --> Doctor : Display fallback answer
+
+note over CB : After waiting period
+
+CB -> CB : OPEN -> HALF-OPEN
+CB -> Primary : Send health-check request
+
+alt Primary LLM recovered
+    Primary --> CB : Success
+    CB -> CB : HALF-OPEN -> CLOSED
+else Primary LLM still failing
+    Primary --> CB : Timeout
+    CB -> CB : HALF-OPEN -> OPEN
+end
+
+@enduml

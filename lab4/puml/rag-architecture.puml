@@ -1,0 +1,59 @@
+
+@startuml
+title IMRS - RAG Architecture
+
+left to right direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+actor "Doctor" as Doctor
+actor "Patient" as Patient
+
+rectangle "IMRS System" {
+    component "Web Application" as Web
+    component "Backend API" as API
+    component "Authentication\n& Authorization" as Auth
+    component "RAG Query Service" as RAG
+    component "Query Embedding" as Embed
+    component "Access Filter" as Filter
+    component "Document Retriever" as Retriever
+    component "Context Builder" as Context
+    component "PII Redactor" as PII
+    component "LLM Client" as LLMClient
+    component "Response Formatter" as Formatter
+}
+
+database "Qdrant\nVector Database" as Qdrant
+database "Internal PDF Repository" as PDF
+cloud "Internal LLM\nGPU Server" as LLM
+
+Doctor --> Web
+Patient --> Web
+Web --> API
+API --> Auth
+API --> RAG
+RAG --> Embed
+RAG --> Filter
+Embed --> Qdrant : Vector query
+Filter --> Retriever : Authorized filter
+Retriever --> Qdrant : Search top-k
+PDF --> Qdrant : Indexed documents
+Retriever --> Context
+Context --> PII
+PII --> LLMClient
+LLMClient --> LLM
+LLM --> Formatter
+Formatter --> API
+API --> Web
+
+note right of Filter
+  Enforce permissions
+  before retrieving documents
+end note
+
+note right of PII
+  Remove or mask
+  sensitive information
+end note
+
+@enduml

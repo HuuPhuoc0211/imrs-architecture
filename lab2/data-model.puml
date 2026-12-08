@@ -1,0 +1,38 @@
+@startuml
+title Intelligent Medical Record System - Data Model
+
+hide methods
+skinparam classAttributeIconSize 0
+
+entity Patient {
+    * patientId : UUID <<PK>>
+    --
+    fullName : String
+    dateOfBirth : Date
+    createdAt : DateTime
+}
+
+entity MedicalRecord {
+    * recordId : UUID <<PK>>
+    --
+    patientId : UUID <<FK>>
+    fileName : String
+    rawText : Text
+    uploadedAt : DateTime
+}
+
+entity AILog {
+    * logId : UUID <<PK>>
+    --
+    patientId : UUID <<FK>>
+    recordId : UUID <<FK, Nullable>>
+    queryText : Text
+    responseText : Text
+    createdAt : DateTime
+}
+
+Patient ||--o{ MedicalRecord : has
+Patient ||--o{ AILog : generates
+MedicalRecord ||--o{ AILog : referenced by
+
+@enduml

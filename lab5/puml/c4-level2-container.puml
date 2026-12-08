@@ -1,0 +1,42 @@
+
+@startuml C4_Level2_Container
+
+top to bottom direction
+
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+actor "Doctor / Patient" as User
+
+rectangle "IMRS - Application" {
+    rectangle "Web Application" as Web #D6EAF8
+    rectangle "Backend API" as API #D6EAF8
+    rectangle "Access Control" as Auth #FADBD8
+    rectangle "RAG Query Service" as RAG #D5F5E3
+    rectangle "Embedding Service" as Embed #D5F5E3
+    rectangle "PII Redactor" as PII #FCF3CF
+}
+
+database "Qdrant\nVector Database" as Qdrant #E8F8F5
+database "PDF Repository\n5,000 PDF files" as PDF #E8F8F5
+rectangle "Internal LLM" as LLM #FCF3CF
+
+User --> Web : Uses
+Web --> API : HTTPS Request
+API --> Auth : Verify identity
+Auth --> RAG : Authorized request
+RAG --> Embed : Generate query embedding
+Embed --> Qdrant : Vector search
+RAG --> Qdrant : Permission-filtered retrieval
+PDF --> Qdrant : Document ingestion
+RAG --> PII : Prepare context
+PII --> LLM : Safe context
+LLM --> RAG : Generated answer
+RAG --> API : Answer and references
+API --> Web : Response
+Web --> User : Display answer
+
+@enduml

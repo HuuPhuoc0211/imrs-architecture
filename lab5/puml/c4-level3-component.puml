@@ -1,0 +1,45 @@
+
+@startuml C4_Level3_Component
+
+top to bottom direction
+
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam linetype ortho
+skinparam packageStyle rectangle
+
+actor "Doctor / Patient" as User
+
+package "RAG Query Service" {
+    rectangle "Query API" as API #D6EAF8
+    rectangle "Query Validator" as Validator #D6EAF8
+    rectangle "Query Embedder" as Embedder #D5F5E3
+    rectangle "Access Filter" as Filter #FADBD8
+    rectangle "Document Retriever" as Retriever #D5F5E3
+    rectangle "Context Builder" as Builder #D5F5E3
+    rectangle "PII Redactor" as Redactor #FCF3CF
+    rectangle "LLM Client" as Client #FCF3CF
+    rectangle "Response Formatter" as Formatter #D6EAF8
+}
+
+database "Qdrant\nVector Database" as Qdrant #E8F8F5
+rectangle "Internal LLM" as LLM #FCF3CF
+rectangle "Answer with References" as Answer #D6EAF8
+
+User --> API : Submit question
+API --> Validator : Validate request
+Validator --> Embedder : Valid query
+Embedder --> Retriever : Query vector
+Filter --> Retriever : User permissions
+Retriever --> Qdrant : Search with metadata filter
+Qdrant --> Retriever : Relevant document chunks
+Retriever --> Builder : Retrieved documents
+Builder --> Redactor : Build context
+Redactor --> Client : Protected context
+Client --> LLM : Inference request
+LLM --> Client : Generated answer
+Client --> Formatter : Answer
+Formatter --> Answer : Format references
+
+@enduml

@@ -1,0 +1,43 @@
+@startuml
+title Intelligent Medical Record System - Layered View
+
+top to bottom direction
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+
+package "Presentation Layer" {
+    component WebUIController
+    component SpeechInterface
+}
+
+package "Business Logic Layer" {
+    component RecordParser
+    component PIIRedactor
+    component QueryOrchestrator
+}
+
+package "Persistence Layer" {
+    component RelationalDBConnector
+    component VectorDBConnector
+}
+
+package "Database Layer" {
+    database PostgreSQL
+    database Qdrant
+}
+
+WebUIController -down-> RecordParser
+WebUIController -down-> PIIRedactor
+WebUIController -down-> QueryOrchestrator
+
+SpeechInterface -down-> QueryOrchestrator
+
+RecordParser -down-> RelationalDBConnector
+PIIRedactor -down-> RelationalDBConnector
+QueryOrchestrator -down-> RelationalDBConnector
+QueryOrchestrator -down-> VectorDBConnector
+
+RelationalDBConnector -down-> PostgreSQL
+VectorDBConnector -down-> Qdrant
+
+@enduml

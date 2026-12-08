@@ -1,0 +1,48 @@
+
+@startuml
+title IMRS - RAG Query Sequence
+
+autonumber
+
+actor Doctor
+participant "Web Application" as Web
+participant "Backend API" as API
+participant "Authorization Service" as Auth
+participant "RAG Query Service" as RAG
+participant "Embedding Service" as Embed
+database "Qdrant" as DB
+participant "PII Redactor" as PII
+participant "Internal LLM" as LLM
+
+Doctor -> Web : Enter medical question
+Web -> API : Submit question
+API -> Auth : Verify identity and role
+
+alt Unauthorized user
+    Auth --> API : Access denied
+    API --> Web : 403 Forbidden
+    Web --> Doctor : Display access denied
+else Authorized user
+    Auth --> API : Permission granted
+    API -> RAG : Process question
+    RAG -> Embed : Generate query embedding
+    Embed --> RAG : Query vector
+    RAG -> DB : Search with permission filter
+    DB --> RAG : Top-k authorized documents
+
+    alt No relevant documents
+        RAG --> API : No relevant evidence
+        API --> Web : Cannot find reliable information
+        Web --> Doctor : Display message
+    else Relevant documents found
+        RAG -> PII : Build context and redact PII
+        PII --> RAG : Sanitized context
+        RAG -> LLM : Question + sanitized context
+        LLM --> RAG : Generated answer
+        RAG --> API : Answer + source citations
+        API --> Web : Return result
+        Web --> Doctor : Display answer and citations
+    end
+end
+
+@enduml

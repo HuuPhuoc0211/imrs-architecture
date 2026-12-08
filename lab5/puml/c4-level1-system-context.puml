@@ -1,0 +1,30 @@
+
+@startuml C4_Level1_System_Context
+
+left to right direction
+
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam ArrowColor #444444
+skinparam rectangle {
+    RoundCorner 15
+}
+
+actor "Doctor" as Doctor
+actor "Patient" as Patient
+
+rectangle "IMRS\nIntelligent Medical Record System\n\nTrợ lý tra cứu y tế tích hợp RAG" as IMRS #D6EAF8
+
+database "Medical PDF Repository\nKho 5.000 tài liệu PDF" as PDF #E8F8F5
+
+rectangle "Internal LLM\nMô hình ngôn ngữ nội bộ" as LLM #FCF3CF
+
+Doctor --> IMRS : Tra cứu phác đồ
+Patient --> IMRS : Tra cứu hướng dẫn
+
+IMRS --> PDF : Truy xuất tài liệu
+IMRS --> LLM : Gửi ngữ cảnh\nNhận câu trả lời
+
+@enduml

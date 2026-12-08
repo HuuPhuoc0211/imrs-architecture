@@ -1,0 +1,48 @@
+
+@startuml IMRS_Deployment_View
+
+top to bottom direction
+
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam linetype ortho
+
+actor "Doctor / Patient" as User
+
+cloud "Hospital Internal Network" {
+
+    node "Application Server" as APP {
+        artifact "Web Application" as Web
+        artifact "Backend API" as API
+        artifact "RAG Query Service" as RAG
+        artifact "Circuit Breaker" as CB
+
+        Web --> API
+        API --> RAG
+        RAG --> CB
+    }
+
+    node "GPU Server" as GPU {
+        artifact "Primary LLM\nNVIDIA RTX 4090 24GB" as Main
+        artifact "Fallback LLM Worker" as Backup
+    }
+
+    node "Database Server" as DB {
+        database "Qdrant\nVector Database" as Qdrant
+        folder "Medical PDF Repository\n5,000 PDF files" as PDF
+    }
+
+    CB --> Main : Primary inference
+    CB --> Backup : Fallback inference
+    RAG --> Qdrant : Vector search
+    PDF --> Qdrant : Document ingestion
+}
+
+User --> Web : HTTPS
+
+cloud "Public Internet" as Internet
+Internet .. APP : No medical data transfer
+
+@enduml
