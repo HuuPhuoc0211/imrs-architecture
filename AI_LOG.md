@@ -33,19 +33,19 @@ The student also recognized that theoretical capacity estimation cannot replace 
 
 | No. | Tool | Purpose | Prompt Summary | AI Result | Student Evaluation | Modification |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | ChatGPT | So sánh phương án kiến trúc | Phân tích Monolithic RAG, Modular RAG và Multi-Agent RAG cho IMRS | Đề xuất Modular RAG kết hợp Multi-Agent | Phù hợp nhưng cần kiểm soát độ phức tạp | Chọn Modular RAG kết hợp Multi-Agent có kiểm soát |
-| 2 | ChatGPT | Xây dựng Utility Tree | Xác định các thuộc tính chất lượng quan trọng | Đề xuất Performance, Security, Availability, Privacy và Modifiability | Phù hợp với yêu cầu hệ thống | Điều chỉnh các mục tiêu theo ràng buộc dự án |
-| 3 | ChatGPT | Phân tích ATAM Scenarios | Xây dựng kịch bản đánh giá hiệu năng, bảo mật, tính sẵn sàng và quyền riêng tư | Đề xuất bốn kịch bản ATAM | Cần có tiêu chí đo lường cụ thể | Sử dụng các mục tiêu đã xác định làm cơ sở kiểm thử |
-| 4 | ChatGPT | Xác định Risk Themes | Phân tích các rủi ro của hệ thống RAG y tế | Xác định rủi ro bảo mật, prompt injection, hiệu năng và lỗi LLM | Các rủi ro phù hợp với hệ thống | Bổ sung hướng xử lý cho từng rủi ro |
-| 5 | ChatGPT | Thiết kế Multi-Agent Guardrails | Đề xuất cơ chế kiểm soát các Agent | Đề xuất năm Agent và các lớp bảo vệ | Không để Agent tự quyết định quyền truy cập | Giữ Backend làm thành phần xác thực và phân quyền |
-| 6 | ChatGPT và PlantUML | So sánh kiến trúc Before và After | Xây dựng sơ đồ kiến trúc trước và sau cải tiến | Đề xuất sơ đồ kiến trúc có các module và lớp bảo vệ | Cần thể hiện rõ luồng kiểm soát quyền và xử lý lỗi | Điều chỉnh sơ đồ và xuất ảnh PNG |
-| 7 | ChatGPT | Đánh giá Human-AI | Phân tích vai trò AI và con người trong thiết kế | Đề xuất cách đánh giá và kiểm tra kết quả AI | AI chỉ hỗ trợ, con người chịu trách nhiệm quyết định | Bổ sung các nội dung kiểm tra và điều chỉnh của nhóm |
+| 1 | ChatGPT | Compare Architectural Approaches | Analyze Monolithic RAG, Modular RAG and Multi-Agent RAG for IMRS | Suggested Modular RAG combined with Multi-Agent | Suitable but the complexity needed to be controlled | Selected Modular RAG combined with controlled Multi-Agent |
+| 2 | ChatGPT | Build Utility Tree | Identify important system quality attributes | Suggested Performance, Security, Availability, Privacy and Modifiability | Suitable for system requirements | Adjusted objectives according to project constraints |
+| 3 | ChatGPT | Analyze ATAM Scenarios | Build scenarios for performance, security, availability and privacy evaluation | Suggested four ATAM scenarios | Specific measurement criteria were needed | Used the defined objectives as a basis for testing |
+| 4 | ChatGPT | Identify Risk Themes | Analyze risks of the medical RAG system | Identified security, prompt injection, performance and LLM failure risks | The risks were relevant to the system | Added handling strategies for each risk |
+| 5 | ChatGPT | Design Multi-Agent Guardrails | Propose control mechanisms for Agents | Suggested five Agents and protection layers | Agents must not independently decide access permissions | Kept the Backend responsible for authentication and authorization |
+| 6 | ChatGPT and PlantUML | Compare Before and After Architecture | Build architecture diagrams before and after improvements | Suggested architecture diagrams with modules and protection layers | The diagrams needed to show access control and error handling clearly | Adjusted diagrams and exported PNG images |
+| 7 | ChatGPT | Human-AI Evaluation | Analyze the roles of AI and humans in architecture design | Suggested evaluation and verification methods for AI results | AI only provides support; humans remain responsible for decisions | Added human checking and modification activities |
 
 ### Student Reflection – Lab 6
 
-Qua Lab 6, em hiểu rõ hơn cách đánh giá một kiến trúc phần mềm dựa trên các thuộc tính chất lượng và rủi ro thực tế. AI giúp hỗ trợ phân tích và đưa ra các phương án ban đầu, nhưng em vẫn cần kiểm tra và điều chỉnh để phù hợp với yêu cầu của hệ thống IMRS.
+Through Lab 6, I gained a better understanding of how to evaluate software architecture based on quality attributes and practical risks. AI helped analyze the system and suggest initial solutions, but I still needed to review and adjust the results to match IMRS requirements.
 
-Đặc biệt, em nhận thấy việc bảo vệ dữ liệu y tế và kiểm soát quyền truy cập cần được thiết kế ngay từ đầu, không nên chỉ xử lý sau khi hệ thống hoàn thành.
+In particular, I realized that protecting medical data and controlling access permissions must be considered from the beginning of system design, rather than being handled only after the system is completed.
 
 ## Lab 7 – AI-Assisted Architecture Documentation
 
@@ -58,9 +58,43 @@ Qua Lab 6, em hiểu rõ hơn cách đánh giá một kiến trúc phần mềm 
 | 5 | ChatGPT | Traceability Matrix | Connect ASR, ADR, architecture components and diagrams | Traceability matrix | Checked whether major requirements had corresponding decisions and components | Updated links between requirements, ADRs and diagrams |
 | 6 | ChatGPT | Docs-as-Code | Create Markdown linting, ADR structure checks and secret scanning workflow | GitHub Actions workflow | Reviewed the workflow and its limitations | Added documentation validation to the repository |
 | 7 | ChatGPT | AI Review | Review SAD and identify possible documentation gaps | Review comments and improvement suggestions | Checked AI feedback against the actual project | Corrected relevant issues and retained human responsibility for final decisions |
+| 8 | ChatGPT | GitHub Actions Testing | Test automated documentation validation by intentionally changing an ADR heading | Failed workflow followed by a successful workflow after correction | Confirmed that the ADR structure check detected the missing required heading | Restored the Consequences heading and pushed the correction to the Pull Request branch |
+| 9 | ChatGPT | Pull Request Self-review | Review the documentation changes and identify possible improvements | Five self-review points covering ADR structure, consistency, traceability, LLMOps and security | Evaluated the changes against the project requirements | Added self-review notes to the AI log |
 
-### Student Reflection
+### Student Reflection – Lab 7
 
-Qua Lab 7, em hiểu cách sử dụng AI để hỗ trợ xây dựng và kiểm tra tài liệu kiến trúc phần mềm theo chuẩn arc42. AI giúp tiết kiệm thời gian trong việc soạn thảo, rà soát nội dung và đề xuất cải tiến.
+Through Lab 7, I learned how to use AI to support software architecture documentation following the arc42 structure. AI helped save time when drafting documents, reviewing content and suggesting improvements. However, I could not use AI-generated results without checking them. The requirements, architectural decisions and diagrams needed to be compared with the materials from previous labs.
 
-Tuy nhiên, em nhận thấy không thể sử dụng nguyên kết quả do AI tạo ra mà không kiểm tra. Các thông số, quyết định kiến trúc và sơ đồ cần được đối chiếu với tài liệu của những lab trước. Việc sử dụng GitHub và GitHub Actions cũng giúp em hiểu thêm về kiểm tra tài liệu tự động và quản lý thay đổi trong quá trình phát triển dự án.
+I also learned how GitHub and GitHub Actions can support automated documentation validation and change management. During the Docs-as-Code exercise, I intentionally changed the structure of an ADR file to create an error. The GitHub Actions workflow detected the missing required heading and failed the validation. After restoring the correct heading and pushing the correction, the workflow was triggered again for validation.
+
+This exercise helped me understand the importance of automated checks in maintaining documentation quality. I also recognized that AI is only a supporting tool. I remain responsible for reviewing the generated content, verifying technical information and making the final architecture decisions.
+
+### 7.1 Pull Request Self-review
+
+**Pull Request:** [Test ADR Structure Validation](https://github.com/HuuPhuoc0211/imrs-architecture/pull/1)
+
+**Review type:** Individual self-review
+
+**Review comments:**
+
+1. **ADR structure:** The workflow successfully detects an ADR file with a missing required section. Restoring the `Consequences` heading allows the validation to pass.
+
+2. **Documentation consistency:** The ADR documents should use a consistent structure, including Status, Context, Decision and Consequences.
+
+3. **Architecture traceability:** The SAD should maintain clear links between architectural requirements, ADR decisions, components and diagrams.
+
+4. **LLMOps quality control:** Model and prompt changes should be evaluated using the Golden Set before deployment and require human approval.
+
+5. **Security and privacy:** The system should enforce role-based access control during document retrieval to prevent unauthorized disclosure of medical information.
+
+**Self-review conclusion:**
+
+The pull request demonstrates that automated documentation checks can detect structural errors and verify the correction. Further review is needed to ensure architectural consistency, security and completeness.
+
+### 7.2 Student Evaluation
+
+The Lab 7 activities helped me understand the relationship between architecture documentation, AI-assisted review and automated quality control.
+
+I learned that a good architecture document should not only describe the system but also maintain traceability between requirements, decisions, components and diagrams. The Docs-as-Code workflow provides an additional validation step to reduce documentation errors.
+
+Although AI can help generate and review documentation, the final content must still be checked by the student to ensure that it accurately reflects the actual project.
