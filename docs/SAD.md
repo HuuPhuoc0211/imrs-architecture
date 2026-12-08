@@ -298,7 +298,7 @@ Các quyết định kiến trúc được quản lý bằng Architecture Decisi
 | ADR-0003 | Cấu hình Dynamic Batching | Đã có trong repository |
 | ADR-0004 | Quản lý phiên bản model/prompt và rollback trong LLMOps | Cần tạo và rà soát |
 
-ADR-0004 cần được hoàn thiện trước khi xem mục LLMOps là đã có đầy đủ hồ sơ quyết định. Không coi bảng này là thay thế cho các file ADR gốc.
+ADR-0004 đã được xây dựng ở mức đề xuất (Proposed). Nội dung cần được rà soát và phê duyệt trước khi áp dụng vào môi trường thực tế. Bảng này chỉ tóm tắt các quyết định kiến trúc, không thay thế nội dung chi tiết trong các file ADR gốc.
 
 ## 10. Quality Requirements
 
