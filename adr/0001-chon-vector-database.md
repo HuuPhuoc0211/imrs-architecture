@@ -1,7 +1,7 @@
-
 # ADR-001: Lựa chọn Vector Database cho hệ thống IMRS
 
 ## 1. Status
+
 Accepted
 
 ## 2. Context
