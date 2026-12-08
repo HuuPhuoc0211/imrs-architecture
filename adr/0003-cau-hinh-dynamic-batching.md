@@ -1,4 +1,4 @@
-# ADR 0003: Cấu hình Dynamic Batching cho RAG Assistant
+# ADR-003: Cấu hình Dynamic Batching cho RAG Assistant
 
 ## 1. Status
 
