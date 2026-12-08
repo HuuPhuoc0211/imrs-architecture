@@ -1,4 +1,5 @@
 # Intelligent Medical Record System (IMRS)
+
 ## Software Architecture Design Project
 
 ## 1. Giới thiệu dự án
@@ -22,7 +23,7 @@ Hệ thống hướng đến việc bảo vệ dữ liệu y tế, kiểm soát 
 ## 3. Phạm vi và ràng buộc
 
 | Nội dung | Yêu cầu |
-|---|---|
+| --- | --- |
 | Kho tài liệu | Khoảng 5.000 tài liệu PDF nội bộ |
 | Môi trường triển khai | Mạng nội bộ bệnh viện |
 | GPU | NVIDIA RTX 4090 24GB |
@@ -81,6 +82,7 @@ File chính: `lab1/LAB1_REPORT.md`
 Xây dựng các góc nhìn kiến trúc, mô hình dữ liệu, phân lớp và thiết kế các thành phần của hệ thống.
 
 Các sơ đồ:
+
 - Data Model
 - Layered View
 - MVC ViewModel
@@ -93,6 +95,7 @@ File chính: `lab2/LAB2_DIAGRAMS.md`
 Mô tả hành vi và luồng tương tác của hệ thống thông qua các sơ đồ động.
 
 Các sơ đồ:
+
 - Component and Connector View
 - Audio Sequence Diagram
 
@@ -103,6 +106,7 @@ File chính: `lab3/LAB3_DYNAMIC.md`
 Phân tích các Architectural Drivers và thiết kế kiến trúc RAG cho hệ thống IMRS.
 
 Nội dung chính:
+
 - Xác định Architectural Drivers.
 - Thiết kế kiến trúc RAG.
 - Mô tả quy trình truy xuất tài liệu.
@@ -111,10 +115,12 @@ Nội dung chính:
 - Xây dựng cơ chế phân quyền truy cập.
 
 Các sơ đồ:
+
 - RAG Architecture
 - RAG Sequence Diagram
 
 File chính:
+
 - `lab4/01_ARCHITECTURAL_DRIVERS.md`
 - `lab4/LAB4_RAG_DESIGN.md`
 
@@ -123,6 +129,7 @@ File chính:
 Áp dụng các chiến thuật kiến trúc để đáp ứng yêu cầu chất lượng của hệ thống.
 
 Nội dung chính:
+
 - Mapping Architectural Tactics.
 - C4 Level 1 – System Context.
 - C4 Level 2 – Container.
@@ -132,6 +139,7 @@ Nội dung chính:
 - Capacity Estimation.
 
 File chính:
+
 - `lab5/01_TACTICS_MAPPING.md`
 - `lab5/02_C4_DIAGRAMS.md`
 - `lab5/03_CAPACITY_ESTIMATION.md`
@@ -141,6 +149,7 @@ File chính:
 Đánh giá kiến trúc, phân tích rủi ro và đề xuất cải tiến cho hệ thống IMRS.
 
 Nội dung chính:
+
 - So sánh các phương án kiến trúc.
 - Xây dựng Utility Tree.
 - Phân tích ATAM Scenarios.
@@ -150,6 +159,7 @@ Nội dung chính:
 - Đánh giá vai trò của con người và AI.
 
 File chính:
+
 - `lab6/01_ARCHITECTURAL_APPROACHES.md`
 - `lab6/02_UTILITY_TREE.md`
 - `lab6/03_ATAM_SCENARIOS.md`
@@ -223,7 +233,7 @@ imrs-architecture/
 Các quyết định kiến trúc quan trọng được ghi lại trong thư mục `adr/`.
 
 | ADR | Quyết định |
-|---|---|
+| --- | --- |
 | ADR-0001 | Lựa chọn Qdrant làm Vector Database |
 | ADR-0002 | Sử dụng cơ chế phân quyền truy cập trước khi trả kết quả truy xuất |
 | ADR-0003 | Sử dụng Dynamic Batching để tối ưu xử lý truy vấn |

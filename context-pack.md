@@ -11,7 +11,7 @@ The system also includes a Retrieval-Augmented Generation (RAG) subsystem to ret
 ## 2. Technical and Business Constraints
 
 | Constraint | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | NVIDIA RTX 4090 GPU (24GB VRAM) | Technical | The system must operate using the available internal GPU. |
 | Maximum budget of 15,000 USD | Business | The project must stay within the allocated budget. |
 | Completion within 4 months | Business | The system must be completed and clinically tested within the deadline. |
@@ -51,6 +51,7 @@ The system also includes a Retrieval-Augmented Generation (RAG) subsystem to ret
 The RAG subsystem supports searching approximately 5,000 internal PDF documents.
 
 Two document categories:
+
 - Clinical treatment protocols: accessible only to doctors.
 - Patient guidance documents: accessible to patients.
 

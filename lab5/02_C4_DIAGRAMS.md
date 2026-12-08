@@ -27,6 +27,7 @@ Main elements:
 - Internal LLM: Generates answers based on retrieved information.
 
 ### 2.2 Diagram
+
 ![C4 Level 1 - System Context](./images/C4_Level1_System_Context.png)
 
 ### 2.3 Explanation
@@ -40,7 +41,7 @@ Doctors and patients interact with IMRS through the system interface. IMRS retri
 The Container Diagram describes the main technical containers inside IMRS.
 
 | Container | Responsibility |
-|---|---|
+| --- | --- |
 | Web Application | Provides the user interface |
 | Backend API | Receives and processes requests |
 | Access Control | Checks user identity and permissions |
@@ -68,7 +69,7 @@ The Embedding Service converts the question into a vector for retrieval. Qdrant 
 The Component Diagram describes the internal components of the RAG Query Service.
 
 | Component | Responsibility |
-|---|---|
+| --- | --- |
 | Query API | Receives user questions |
 | Query Validator | Validates user input |
 | Query Embedder | Converts questions into vectors |
@@ -142,7 +143,7 @@ All medical documents and inference processing remain inside the hospital intern
 ## 7. Architecture Diagram Review
 
 | Diagram | Main Purpose |
-|---|---|
+| --- | --- |
 | C4 Level 1 | Describes users and system boundaries |
 | C4 Level 2 | Describes technical containers |
 | C4 Level 3 | Describes internal RAG components |

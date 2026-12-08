@@ -38,7 +38,7 @@ Các cơ chế bảo vệ như xác thực, phân quyền, kiểm tra prompt inj
 ## 4. So sánh Before và After
 
 | Tiêu chí | Before | After |
-|---|---|---|
+| --- | --- | --- |
 | Cấu trúc | Xử lý tập trung | Chia thành các module |
 | RAG | Luồng xử lý chưa tách rõ | Tách Query, Retrieval và Answer |
 | Bảo mật | Chưa thể hiện đầy đủ các lớp bảo vệ | Bổ sung Security Guardrails |

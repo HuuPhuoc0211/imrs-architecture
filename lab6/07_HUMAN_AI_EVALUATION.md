@@ -31,7 +31,7 @@ Con người chịu trách nhiệm kiểm tra và quyết định cuối cùng:
 ## 4. Đánh giá các đề xuất của AI
 
 | Nội dung AI đề xuất | Đánh giá của con người | Kết quả điều chỉnh |
-|---|---|---|
+| --- | --- | --- |
 | Sử dụng Modular RAG | Phù hợp vì các chức năng có thể được tách riêng | Chấp nhận |
 | Sử dụng Multi-Agent | Có ích nhưng có thể làm tăng độ trễ và độ phức tạp | Chỉ sử dụng có kiểm soát |
 | Sử dụng Qdrant | Phù hợp với nhu cầu lưu trữ và tìm kiếm vector nội bộ | Chấp nhận theo ADR |

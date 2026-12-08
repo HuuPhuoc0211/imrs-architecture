@@ -1,4 +1,3 @@
-
 # ADR-002: Lựa chọn cơ chế phân quyền truy xuất tài liệu trong IMRS
 
 ## 1. Status
@@ -36,7 +35,7 @@ Sau đó, VectorDBConnector sử dụng role đã xác thực để lọc metada
 Quy tắc truy cập:
 
 | User Role | Clinical Protocols | Patient Guidance |
-|---|---|---|
+| --- | --- | --- |
 | Doctor | Allowed | Allowed |
 | Patient | Denied | Allowed |
 
@@ -51,39 +50,45 @@ Hệ thống không tin tưởng role do client tự gửi lên mà phải sử 
 
 ### 4.1 Pre-filter
 
-Ưu điểm:
+**Ưu điểm:**
+
 - Lọc quyền truy cập ngay trong truy vấn tìm kiếm.
 - Hạn chế tài liệu không được phép xuất hiện trong kết quả truy xuất.
 - Phù hợp với việc sử dụng metadata `allowed_role`.
 
-Nhược điểm:
+**Nhược điểm:**
+
 - Cần thiết kế metadata và điều kiện lọc chính xác.
 - Phải đồng bộ chính sách phân quyền giữa hệ thống xác thực và Vector Database.
 
 ### 4.2 Post-filter
 
-Ưu điểm:
+**Ưu điểm:**
+
 - Có thể triển khai đơn giản trong một số hệ thống tìm kiếm.
 - Tách biệt bước tìm kiếm và bước kiểm tra quyền.
 
-Nhược điểm:
+**Nhược điểm:**
+
 - Tài liệu không được phép có thể xuất hiện trong kết quả truy xuất trung gian.
 - Sau khi lọc, số lượng tài liệu hợp lệ có thể ít hơn số lượng top-k yêu cầu.
 
-Lý do không chọn: Không ưu tiên phương án này vì yêu cầu bảo mật của IMRS cần giới hạn tài liệu ngay trong quá trình truy xuất, trước khi chuyển nội dung đến LLM.
+**Lý do không chọn:** Không ưu tiên phương án này vì yêu cầu bảo mật của IMRS cần giới hạn tài liệu ngay trong quá trình truy xuất, trước khi chuyển nội dung đến LLM.
 
 ### 4.3 Separate Collection
 
-Ưu điểm:
+**Ưu điểm:**
+
 - Có thể phân tách dữ liệu theo nhóm người dùng.
 - Dễ tổ chức dữ liệu theo từng loại tài liệu.
 
-Nhược điểm:
+**Nhược điểm:**
+
 - Cần quản lý nhiều collection.
 - Có thể gây trùng lặp dữ liệu nếu một tài liệu được phép dùng cho nhiều nhóm.
 - Khó quản lý khi chính sách phân quyền thay đổi.
 
-Lý do không chọn: Pre-filter linh hoạt hơn khi hệ thống cần mở rộng loại người dùng và chính sách truy cập.
+**Lý do không chọn:** Pre-filter linh hoạt hơn khi hệ thống cần mở rộng loại người dùng và chính sách truy cập.
 
 ## 5. Consequences
 
@@ -106,5 +111,5 @@ Nhóm lựa chọn Pre-filter vì đây là phương án phù hợp với yêu c
 
 ## 6. References
 
-- Qdrant Filtering: https://qdrant.tech/documentation/concepts/filtering/
-- Qdrant Payload: https://qdrant.tech/documentation/concepts/payload/
+- Qdrant Filtering: <https://qdrant.tech/documentation/concepts/filtering/>
+- Qdrant Payload: <https://qdrant.tech/documentation/concepts/payload/>

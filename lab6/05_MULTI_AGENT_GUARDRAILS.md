@@ -13,7 +13,7 @@ Guardrails là tập hợp các quy tắc và cơ chế kiểm soát nhằm gi�
 ## 2. Các Agent trong hệ thống
 
 | Agent | Nhiệm vụ | Quyền hạn |
-|---|---|---|
+| --- | --- | --- |
 | Query Agent | Phân tích câu hỏi người dùng | Chỉ xử lý câu hỏi được Backend cung cấp |
 | Retrieval Agent | Tìm kiếm tài liệu liên quan | Chỉ truy xuất tài liệu theo bộ lọc quyền |
 | Security Agent | Hỗ trợ kiểm tra yêu cầu và dữ liệu | Không tự cấp quyền truy cập |
@@ -27,6 +27,7 @@ Guardrails là tập hợp các quy tắc và cơ chế kiểm soát nhằm gi�
 **Mục tiêu:** Đảm bảo người dùng đã được xác thực trước khi sử dụng hệ thống.
 
 Biện pháp:
+
 - Yêu cầu đăng nhập.
 - Xác thực danh tính tại Backend.
 - Không cho phép Agent tự xác nhận danh tính người dùng.
@@ -37,6 +38,7 @@ Biện pháp:
 **Mục tiêu:** Ngăn chặn truy cập tài liệu không đúng quyền hạn.
 
 Biện pháp:
+
 - Backend kiểm tra vai trò người dùng.
 - Lọc tài liệu theo quyền trước khi đưa vào context.
 - Agent không được tự thay đổi quyền truy cập.
@@ -47,6 +49,7 @@ Biện pháp:
 **Mục tiêu:** Kiểm tra dữ liệu trước khi chuyển cho Agent.
 
 Biện pháp:
+
 - Kiểm tra dữ liệu đầu vào.
 - Giới hạn độ dài câu hỏi.
 - Phát hiện nội dung có dấu hiệu prompt injection.
@@ -57,6 +60,7 @@ Biện pháp:
 **Mục tiêu:** Ngăn chặn việc thao túng hành vi của LLM và Agent.
 
 Biện pháp:
+
 - Tách biệt system prompt với nội dung tài liệu.
 - Xem tài liệu PDF được truy xuất là dữ liệu không đáng tin cậy.
 - Không thực hiện chỉ dẫn nằm trong tài liệu nếu chỉ dẫn đó yêu cầu vượt quyền.
@@ -67,6 +71,7 @@ Biện pháp:
 **Mục tiêu:** Bảo vệ thông tin cá nhân và dữ liệu bệnh án.
 
 Biện pháp:
+
 - Sử dụng PII Redactor để che thông tin cá nhân không cần thiết.
 - Chỉ truyền dữ liệu cần thiết giữa các Agent.
 - Không ghi nội dung bệnh án đầy đủ vào log nếu không cần thiết.
@@ -77,6 +82,7 @@ Biện pháp:
 **Mục tiêu:** Hạn chế câu trả lời sai lệch hoặc không có căn cứ.
 
 Biện pháp:
+
 - Kiểm tra câu trả lời dựa trên tài liệu truy xuất.
 - Yêu cầu nguồn trích dẫn.
 - Không tự tạo nguồn tham khảo.
@@ -88,6 +94,7 @@ Biện pháp:
 **Mục tiêu:** Kiểm soát tài nguyên phần cứng và số lượng yêu cầu.
 
 Biện pháp:
+
 - Giới hạn số Agent được gọi trong một quy trình.
 - Giới hạn số lần gọi LLM.
 - Thiết lập timeout cho từng tác vụ.
@@ -97,7 +104,7 @@ Biện pháp:
 ## 4. Bảng tổng hợp Guardrails
 
 | ID | Guardrail | Mục tiêu kiểm soát |
-|---|---|---|
+| --- | --- | --- |
 | G-01 | Authentication | Xác thực người dùng |
 | G-02 | Authorization | Kiểm soát quyền truy cập |
 | G-03 | Input Validation | Kiểm tra đầu vào |

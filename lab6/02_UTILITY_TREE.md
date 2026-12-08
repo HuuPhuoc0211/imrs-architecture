@@ -11,7 +11,7 @@ Utility Tree là công cụ dùng trong phương pháp ATAM (Architecture Tradeo
 Nhóm xác định 6 thuộc tính chất lượng quan trọng:
 
 | Thuộc tính | Ý nghĩa |
-|---|---|
+| --- | --- |
 | Performance | Đảm bảo tốc độ phản hồi và xử lý truy vấn |
 | Security | Ngăn chặn truy cập trái phép và rò rỉ dữ liệu |
 | Availability | Đảm bảo hệ thống tiếp tục hoạt động khi thành phần gặp lỗi |
@@ -30,6 +30,7 @@ Nhóm xác định 6 thuộc tính chất lượng quan trọng:
 - P-03: Hệ thống hỗ trợ xử lý nhiều truy vấn đồng thời.
 
 Mức độ ưu tiên:
+
 - P-01: Cao.
 - P-02: Cao.
 - P-03: Trung bình.
@@ -43,6 +44,7 @@ Mức độ ưu tiên:
 - S-03: Không cho phép Agent tự ý vượt qua cơ chế phân quyền.
 
 Mức độ ưu tiên:
+
 - S-01: Rất cao.
 - S-02: Rất cao.
 - S-03: Rất cao.
@@ -56,6 +58,7 @@ Mức độ ưu tiên:
 - A-03: Có cơ chế timeout, retry và Circuit Breaker.
 
 Mức độ ưu tiên:
+
 - A-01: Rất cao.
 - A-02: Rất cao.
 - A-03: Cao.
@@ -69,6 +72,7 @@ Mức độ ưu tiên:
 - PR-03: Chỉ lưu trữ và ghi log dữ liệu cần thiết.
 
 Mức độ ưu tiên:
+
 - PR-01: Rất cao.
 - PR-02: Rất cao.
 - PR-03: Cao.
@@ -82,6 +86,7 @@ Mức độ ưu tiên:
 - M-03: Các Agent có giao diện giao tiếp rõ ràng.
 
 Mức độ ưu tiên:
+
 - M-01: Trung bình.
 - M-02: Cao.
 - M-03: Cao.
@@ -95,6 +100,7 @@ Mức độ ưu tiên:
 - R-03: Hạn chế số lần gọi LLM không cần thiết.
 
 Mức độ ưu tiên:
+
 - R-01: Cao.
 - R-02: Cao.
 - R-03: Trung bình.
@@ -102,7 +108,7 @@ Mức độ ưu tiên:
 ## 4. Bảng tổng hợp mức độ ưu tiên
 
 | ID | Quality Attribute | Scenario | Priority |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | P-01 | Performance | TTFT dưới 1,5 giây | High |
 | P-02 | Performance | Tối ưu truy xuất tài liệu | High |
 | P-03 | Performance | Hỗ trợ truy vấn đồng thời | Medium |

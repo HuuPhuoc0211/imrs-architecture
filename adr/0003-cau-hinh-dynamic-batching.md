@@ -28,12 +28,14 @@ Vì vậy, hệ thống cần lựa chọn cơ chế xử lý nhiều yêu cầu
 
 Mỗi yêu cầu được gửi đến LLM và xử lý riêng biệt.
 
-Ưu điểm:
+**Ưu điểm:**
+
 - Cấu trúc đơn giản.
 - Không cần quản lý batch queue.
 - Phù hợp khi số lượng yêu cầu thấp.
 
-Nhược điểm:
+**Nhược điểm:**
+
 - Có thể sử dụng GPU chưa hiệu quả.
 - Khả năng xử lý nhiều yêu cầu đồng thời bị hạn chế.
 
@@ -41,11 +43,13 @@ Nhược điểm:
 
 Hệ thống gom đủ một số lượng yêu cầu cố định rồi mới gửi đến GPU.
 
-Ưu điểm:
+**Ưu điểm:**
+
 - Dễ triển khai.
 - Có thể tăng thông lượng.
 
-Nhược điểm:
+**Nhược điểm:**
+
 - Người dùng phải chờ đủ số lượng yêu cầu.
 - Có thể làm tăng độ trễ khi lượng truy cập thấp.
 
@@ -53,12 +57,14 @@ Nhược điểm:
 
 Hệ thống tự động gom các yêu cầu trong một khoảng thời gian ngắn hoặc đến khi đạt giới hạn batch size.
 
-Ưu điểm:
+**Ưu điểm:**
+
 - Cân bằng giữa độ trễ và thông lượng.
 - Tận dụng GPU tốt hơn khi có nhiều yêu cầu.
 - Có thể điều chỉnh kích thước batch linh hoạt.
 
-Nhược điểm:
+**Nhược điểm:**
+
 - Cần quản lý hàng đợi.
 - Cần kiểm thử và điều chỉnh cấu hình.
 

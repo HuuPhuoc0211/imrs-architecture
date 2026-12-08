@@ -11,7 +11,7 @@ The selected tactics focus on performance, security, availability, maintainabili
 ## 2. Architectural Drivers
 
 | ID | Architectural Driver | Requirement |
-|---|---|---|
+| --- | --- | --- |
 | AD-06 | Performance | TTFT must be less than 1.5 seconds |
 | AD-07 | Security | Prevent unauthorized access and information disclosure |
 | AD-08 | Availability | Switch to a fallback LLM within 5 seconds |
@@ -22,7 +22,7 @@ The selected tactics focus on performance, security, availability, maintainabili
 ## 3. Tactics Mapping
 
 | Quality Attribute | Architectural Tactic | Applied Component | Purpose |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Performance | Caching | Response Cache | Reduce repeated processing |
 | Performance | Efficient Retrieval | Qdrant | Retrieve relevant documents quickly |
 | Performance | Concurrency | Backend API | Handle multiple requests |
@@ -45,33 +45,33 @@ The selected tactics focus on performance, security, availability, maintainabili
 
 ### 4.1 Performance Tactics
 
-**Caching**
+### Caching
 
 Response Cache stores suitable previous query results to reduce repeated processing. Cached responses must be scoped by user permissions and document version to avoid unauthorized information disclosure.
 
-**Efficient Retrieval**
+### Efficient Retrieval
 
 Qdrant is used to store embeddings and retrieve relevant document chunks through vector similarity search.
 
-**Concurrency**
+### Concurrency
 
 Backend API supports multiple requests. Asynchronous processing and controlled queues help manage concurrent workloads.
 
-**Dynamic Batching**
+### Dynamic Batching
 
 Dynamic Batching groups incoming inference requests into batches. It can improve GPU utilization and throughput when multiple requests arrive together.
 
-**Streaming**
+### Streaming
 
 The system returns generated tokens progressively instead of waiting for the entire answer to be generated.
 
-**Rate Limiting**
+### Rate Limiting
 
 Rate Limiting controls excessive requests and helps protect the system from overload.
 
 ### 4.2 Availability Tactics
 
-**Circuit Breaker**
+### Circuit Breaker
 
 Circuit Breaker monitors failures from the primary LLM.
 
@@ -81,56 +81,56 @@ It has three states:
 - OPEN: Requests are redirected to the fallback model.
 - HALF-OPEN: The system tests whether the primary LLM has recovered.
 
-**Fallback LLM**
+### Fallback LLM
 
 When the primary LLM becomes unavailable, the system uses an internal fallback model to continue processing requests.
 
-**Retry**
+### Retry
 
 The system retries temporary failures with a limited retry count and timeout.
 
 ### 4.3 Security Tactics
 
-**Authentication**
+### Authentication
 
 Users must authenticate before accessing the system.
 
-**Authorization**
+### Authorization
 
 The system checks user roles and document permissions on the server side. Permission filters must be applied before retrieved content is included in the LLM context.
 
-**Audit Logging**
+### Audit Logging
 
 Important activities such as login, access denial and sensitive document access are recorded.
 
-**Input Validation**
+### Input Validation
 
 User queries are validated to reduce risks from malicious input and prompt injection.
 
 ### 4.4 Maintainability Tactics
 
-**Modularity**
+### Modularity
 
 The system is divided into independent components such as Query API, Embedding Service, Document Retriever and LLM Client.
 
-**Loose Coupling**
+### Loose Coupling
 
 Embedding Service is separated from RAG Query Service so that the embedding model can be replaced without redesigning the entire system.
 
 ### 4.5 Privacy Tactics
 
-**PII Redaction**
+### PII Redaction
 
 Sensitive personal information is masked when required by the system's data-handling policy.
 
-**Internal Network Deployment**
+### Internal Network Deployment
 
 Medical documents and inference requests remain within the hospital's internal network. Public cloud AI services are not used for medical data processing.
 
 ## 5. Tactic Evaluation
 
 | Tactic | Expected Benefit | Potential Trade-off |
-|---|---|---|
+| --- | --- | --- |
 | Caching | Reduce repeated processing | Requires cache invalidation and permission isolation |
 | Qdrant Retrieval | Efficient document search | Requires index and metadata management |
 | Dynamic Batching | Improve inference throughput | May increase queue waiting time |

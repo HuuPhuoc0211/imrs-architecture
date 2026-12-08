@@ -13,12 +13,14 @@ Trong hệ thống Intelligent Medical Record System (IMRS), chức năng RAG đ
 Toàn bộ chức năng xử lý câu hỏi, tìm kiếm tài liệu, kiểm tra quyền truy cập và gọi LLM được triển khai trong một ứng dụng Backend.
 
 **Ưu điểm:**
+
 - Cấu trúc đơn giản.
 - Dễ phát triển và triển khai ban đầu.
 - Chi phí vận hành thấp.
 - Dễ kiểm thử trong phạm vi nhỏ.
 
 **Nhược điểm:**
+
 - Các thành phần phụ thuộc nhiều vào nhau.
 - Khó mở rộng từng chức năng riêng biệt.
 - Khi một thành phần gặp lỗi có thể ảnh hưởng toàn bộ ứng dụng.
@@ -29,12 +31,14 @@ Toàn bộ chức năng xử lý câu hỏi, tìm kiếm tài liệu, kiểm tra
 Hệ thống được chia thành các module riêng biệt như Authentication, Authorization, Embedding, Retrieval, Context Builder và LLM Client.
 
 **Ưu điểm:**
+
 - Phân chia trách nhiệm rõ ràng.
 - Dễ bảo trì và kiểm thử.
 - Có thể thay thế từng module.
 - Phù hợp với hệ thống cần bảo mật và kiểm soát dữ liệu.
 
 **Nhược điểm:**
+
 - Cần thiết kế giao tiếp giữa các module.
 - Quản lý phụ thuộc phức tạp hơn Monolithic RAG.
 - Cần thống nhất dữ liệu và giao diện giữa các module.
@@ -52,12 +56,14 @@ Các Agent dự kiến:
 - Validation Agent: kiểm tra câu trả lời và nguồn trích dẫn.
 
 **Ưu điểm:**
+
 - Phân chia nhiệm vụ chuyên biệt.
 - Có thể xử lý các yêu cầu phức tạp.
 - Dễ bổ sung chức năng mới.
 - Hỗ trợ kiểm tra câu trả lời qua nhiều bước.
 
 **Nhược điểm:**
+
 - Tăng độ phức tạp của hệ thống.
 - Tốn thêm tài nguyên tính toán.
 - Có thể làm tăng độ trễ do nhiều lần giao tiếp.
@@ -66,7 +72,7 @@ Các Agent dự kiến:
 ## 3. Bảng so sánh các phương án
 
 | Tiêu chí | Monolithic RAG | Modular RAG | Multi-Agent RAG |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Độ phức tạp | Thấp | Trung bình | Cao |
 | Khả năng bảo trì | Trung bình | Tốt | Tốt nếu quản lý tốt |
 | Khả năng mở rộng | Hạn chế | Tốt | Tốt |

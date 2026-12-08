@@ -24,7 +24,7 @@ Một kịch bản ATAM bao gồm:
 **Tên:** Xử lý truy vấn đồng thời.
 
 | Thành phần | Mô tả |
-|---|---|
+| --- | --- |
 | Source | Bác sĩ và nhân viên y tế |
 | Stimulus | Nhiều người gửi câu hỏi tra cứu cùng lúc |
 | Environment | Hệ thống hoạt động bình thường, dưới 100 kết nối đồng thời |
@@ -45,7 +45,7 @@ Một kịch bản ATAM bao gồm:
 **Tên:** Ngăn chặn truy cập tài liệu trái phép.
 
 | Thành phần | Mô tả |
-|---|---|
+| --- | --- |
 | Source | Người dùng không có quyền hoặc kẻ tấn công |
 | Stimulus | Gửi yêu cầu truy cập tài liệu chuyên môn không được phép |
 | Environment | Hệ thống đang hoạt động bình thường |
@@ -66,7 +66,7 @@ Một kịch bản ATAM bao gồm:
 **Tên:** LLM chính mất kết nối.
 
 | Thành phần | Mô tả |
-|---|---|
+| --- | --- |
 | Source | Internal LLM chính |
 | Stimulus | LLM chính mất kết nối hoặc không phản hồi |
 | Environment | Hệ thống đang phục vụ truy vấn |
@@ -87,7 +87,7 @@ Một kịch bản ATAM bao gồm:
 **Tên:** Bảo vệ thông tin bệnh nhân khi sử dụng Multi-Agent.
 
 | Thành phần | Mô tả |
-|---|---|
+| --- | --- |
 | Source | Bác sĩ gửi câu hỏi chứa thông tin bệnh nhân |
 | Stimulus | Agent xử lý câu hỏi và chuyển dữ liệu giữa các thành phần |
 | Environment | Hệ thống hoạt động trong mạng nội bộ bệnh viện |
@@ -104,7 +104,7 @@ Một kịch bản ATAM bao gồm:
 ## 7. Bảng tổng hợp kết quả ATAM
 
 | ID | Quality Attribute | Priority | Main Risk |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | ATAM-01 | Performance | High | GPU quá tải |
 | ATAM-02 | Security | Very High | Truy cập trái phép |
 | ATAM-03 | Availability | Very High | LLM mất kết nối |

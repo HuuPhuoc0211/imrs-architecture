@@ -71,7 +71,7 @@ Nếu người dùng không có quyền truy cập, hệ thống từ chối yê
 ## 5. Các thành phần chính
 
 | Thành phần | Chức năng |
-|---|---|
+| --- | --- |
 | Web Application | Giao diện cho bác sĩ và bệnh nhân |
 | Backend API | Tiếp nhận và điều phối yêu cầu |
 | Authentication & Authorization | Xác thực và kiểm tra quyền truy cập |
@@ -104,7 +104,7 @@ Các biện pháp được áp dụng:
 ## 7. Xử lý trường hợp ngoại lệ
 
 | Trường hợp | Cách xử lý |
-|---|---|
+| --- | --- |
 | Người dùng chưa đăng nhập | Yêu cầu đăng nhập |
 | Người dùng không có quyền | Từ chối truy cập |
 | Không tìm thấy tài liệu | Thông báo không đủ dữ liệu |

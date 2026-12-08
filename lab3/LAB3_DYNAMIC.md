@@ -1,6 +1,5 @@
-from pathlib import Path
+# LAB 3: RUNTIME AND DYNAMIC BEHAVIOR MODELING
 
-content = r"""# LAB 3: RUNTIME AND DYNAMIC BEHAVIOR MODELING
 ## Component & Connector (C&C) Views
 
 **Course:** CMU-SE 403 – Software Architecture and Design  
@@ -64,7 +63,7 @@ endlegend
 ### 2.3. Component and connector explanation
 
 | Component / Connector | Responsibility |
-|---|---|
+| --- | --- |
 | Doctor | User who uploads an audio recording. |
 | Webclient (Browser) | Provides the interface for selecting and uploading an audio file. |
 | API Gateway (Reverse Proxy) | Receives the upload request and publishes a processing task to the message queue. |
@@ -191,7 +190,7 @@ The main improvement is generally **initial response time**, not necessarily the
 ### 4.3. Comparison
 
 | Aspect | Synchronous REST | Asynchronous queue |
-|---|---|---|
+| --- | --- | --- |
 | Initial response time | May include the full STT processing time if the request waits for completion. | Can be shorter because the gateway responds after accepting the task. |
 | Blocked threads | Request threads may remain occupied while waiting for STT. | Request threads can be released after enqueueing and responding. |
 | Concurrency | Long-running requests can consume request-handling capacity. | Request acceptance and background processing are separated. |
@@ -214,7 +213,7 @@ Moving from synchronous REST processing to an asynchronous queue separates reque
 ## 5. Legend
 
 | Symbol / term | Meaning |
-|---|---|
+| --- | --- |
 | Component | A software unit active at runtime. |
 | Queue | Holds asynchronous messages until they can be processed. |
 | Database | Persistent storage for transcription results. |
@@ -237,8 +236,3 @@ The C&C View identifies the runtime components and their communication paths. Th
 - `cc-view.png` — exported C&C View image.
 - `sequence-audio.puml` — PlantUML source for the Sequence Diagram.
 - `sequence-audio.png` — exported Sequence Diagram image.
-"""
-
-path = Path("/mnt/data/LAB3_DYNAMIC.md")
-path.write_text(content, encoding="utf-8")
-print(f"Created: {path}")

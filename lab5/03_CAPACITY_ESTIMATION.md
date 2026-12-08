@@ -14,7 +14,7 @@ Hệ thống cần đáp ứng các yêu cầu:
 ## 2. Thông số đầu vào
 
 | Thông số | Giá trị |
-|---|---|
+| --- | --- |
 | Số kết nối đồng thời mục tiêu | Dưới 100 |
 | GPU | NVIDIA RTX 4090 |
 | GPU Memory | 24GB |
@@ -26,7 +26,7 @@ Hệ thống cần đáp ứng các yêu cầu:
 ## 3. Các yếu tố ảnh hưởng đến năng lực xử lý
 
 | Yếu tố | Ảnh hưởng |
-|---|---|
+| --- | --- |
 | Số lượng người dùng đồng thời | Làm tăng số yêu cầu gửi đến hệ thống |
 | Kích thước mô hình LLM | Ảnh hưởng đến dung lượng VRAM |
 | Batch Size | Ảnh hưởng đến số yêu cầu được xử lý cùng lúc |
@@ -39,7 +39,7 @@ Hệ thống cần đáp ứng các yêu cầu:
 Dynamic Batching cho phép hệ thống gom nhiều yêu cầu từ người dùng thành một batch để GPU xử lý.
 
 | Batch Size | Ưu điểm | Nhược điểm |
-|---|---|---|
+| --- | --- | --- |
 | 1 | Độ trễ thấp, xử lý từng yêu cầu | Hiệu suất GPU có thể chưa tối ưu |
 | 4 | Cân bằng giữa độ trễ và thông lượng | Cần quản lý hàng đợi |
 | 8 | Có thể tăng thông lượng | Có thể làm tăng thời gian chờ |
@@ -53,7 +53,7 @@ Các giá trị Batch Size trên là cấu hình thử nghiệm, không phải k
 Thực hiện kiểm thử với các Batch Size khác nhau trên GPU NVIDIA RTX 4090.
 
 | Chỉ số | Ý nghĩa |
-|---|---|
+| --- | --- |
 | TTFT | Thời gian nhận token đầu tiên |
 | Throughput | Số token được xử lý mỗi giây |
 | GPU Utilization | Tỷ lệ sử dụng GPU |

@@ -1,4 +1,5 @@
 # Software Architecture Document (SAD)
+
 ## Intelligent Medical Record System (IMRS)
 
 > **Trạng thái:** Bản nháp — đang kiểm tra và hoàn thiện  
@@ -29,7 +30,7 @@ Kho tài liệu gồm các phác đồ chuyên môn dành cho nhân viên y tế
 Các mục tiêu chất lượng quan trọng được xác định trong yêu cầu dự án:
 
 | Mục tiêu | Yêu cầu |
-|---|---|
+| --- | --- |
 | Hiệu năng | TTFT nhỏ hơn 1,5 giây khi có dưới 100 kết nối đồng thời |
 | Bảo mật | Ngăn chặn việc tiết lộ dữ liệu trái phép; mục tiêu là 0% tiết lộ trái phép |
 | Khả dụng | Khi mất kết nối với LLM chính, chuyển sang mô hình dự phòng trong vòng 5 giây và không làm ứng dụng chính bị sập |
@@ -43,7 +44,7 @@ Các mục tiêu chất lượng quan trọng được xác định trong yêu c
 Các ràng buộc dưới đây giới hạn những phương án kiến trúc có thể lựa chọn cho IMRS.
 
 | Nhóm | Ràng buộc |
-|---|---|
+| --- | --- |
 | Dữ liệu | Hệ thống xử lý khoảng 5.000 tài liệu PDF nội bộ |
 | Hạ tầng | Hệ thống phải triển khai trong mạng nội bộ bệnh viện |
 | Phần cứng AI | Máy chủ AI sử dụng NVIDIA RTX 4090 với 24GB VRAM |
@@ -222,7 +223,7 @@ Nếu phát hiện lỗi nghiêm trọng, suy giảm chất lượng hoặc vi p
 Các chỉ số vận hành được theo dõi gồm:
 
 | Chỉ số | Mục đích |
-|---|---|
+| --- | --- |
 | TTFT | Theo dõi thời gian chờ đến token đầu tiên |
 | Độ trễ p95 | Theo dõi độ trễ của phần lớn yêu cầu |
 | Tỷ lệ fallback | Phát hiện tình trạng LLM chính thường xuyên gặp sự cố |
@@ -251,7 +252,6 @@ Các thay đổi phiên bản, kết quả đánh giá, quyết định phê duy
 
 <!-- SV sửa: Đây là thiết kế LLMOps ở mức kiến trúc. Các ngưỡng vận hành ngoài yêu cầu đã nêu trong đề bài chưa được xác nhận bằng kiểm thử hoặc phê duyệt lâm sàng. -->
 
-
 ### 8.3. LLMOps Lifecycle Diagram
 
 Sơ đồ mô tả quy trình quản lý phiên bản Model, Prompt và cấu hình RAG. Mọi thay đổi cần được đánh giá trước khi triển khai. Nếu phát hiện lỗi nghiêm trọng, hệ thống thực hiện rollback về phiên bản ổn định.
@@ -277,6 +277,7 @@ flowchart TD
 ```
 
 **Giải thích quy trình:**
+
 1. **Đăng ký phiên bản:** Lưu phiên bản Model, Prompt và cấu hình RAG để có thể truy vết.
 2. **Đánh giá offline:** Chạy Golden Set để kiểm tra chất lượng câu trả lời, trích dẫn và phân quyền.
 3. **Phê duyệt:** Người phụ trách xem xét kết quả trước khi triển khai.
@@ -291,7 +292,7 @@ flowchart TD
 Các quyết định kiến trúc được quản lý bằng Architecture Decision Records (ADR). Mỗi ADR cần ghi rõ bối cảnh, phương án được cân nhắc, quyết định và hệ quả.
 
 | ADR | Quyết định | Trạng thái |
-|---|---|---|
+| --- | --- | --- |
 | ADR-0001 | Lựa chọn Qdrant làm Vector Database | Đã có trong repository |
 | ADR-0002 | Cơ chế phân quyền truy cập tài liệu | Đã có trong repository |
 | ADR-0003 | Cấu hình Dynamic Batching | Đã có trong repository |
@@ -304,7 +305,7 @@ ADR-0004 cần được hoàn thiện trước khi xem mục LLMOps là đã có
 Các yêu cầu chất lượng được lấy từ yêu cầu dự án và được đánh giá thêm qua Utility Tree và ATAM Scenarios của Lab 6.
 
 | Thuộc tính | Yêu cầu hoặc mục tiêu |
-|---|---|
+| --- | --- |
 | Hiệu năng | TTFT nhỏ hơn 1,5 giây khi có dưới 100 kết nối đồng thời |
 | Bảo mật | Ngăn chặn tiết lộ dữ liệu trái phép; mục tiêu 0% tiết lộ trái phép |
 | Khả dụng | Chuyển sang mô hình dự phòng trong vòng 5 giây khi LLM chính mất kết nối |
@@ -317,7 +318,7 @@ Các yêu cầu trên là mục tiêu thiết kế. Kết luận về mức đ�
 ## 11. Risks and Technical Debt
 
 | ID | Rủi ro | Hướng xử lý |
-|---|---|---|
+| --- | --- | --- |
 | RT-01 | Truy cập trái phép hoặc lộ dữ liệu y tế | Kiểm tra quyền ở backend, lọc trước khi trả kết quả và kiểm thử bảo mật |
 | RT-02 | Prompt injection từ câu hỏi hoặc tài liệu | Xem nội dung truy xuất là dữ liệu không đáng tin cậy; áp dụng guardrails và kiểm tra đầu ra |
 | RT-03 | Không đạt yêu cầu hiệu năng | Đo TTFT, độ trễ, throughput và tài nguyên GPU; điều chỉnh batching dựa trên kết quả |
@@ -332,7 +333,7 @@ Các nội dung cần tiếp tục hoàn thiện gồm: xác nhận ngưỡng c�
 ## 12. Glossary
 
 | Thuật ngữ | Định nghĩa |
-|---|---|
+| --- | --- |
 | IMRS | Intelligent Medical Record System |
 | SAD | Software Architecture Document |
 | arc42 | Khung mẫu dùng để tổ chức tài liệu kiến trúc phần mềm |
@@ -360,7 +361,7 @@ Các nội dung cần tiếp tục hoàn thiện gồm: xác nhận ngưỡng c�
 Ma trận truy vết liên kết yêu cầu kiến trúc quan trọng (ASR) với quyết định kiến trúc, thành phần chịu trách nhiệm và sơ đồ minh họa.
 
 | ASR | Nguồn | ADR liên quan | Thành phần liên quan | Sơ đồ / minh chứng |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Hiệu năng: TTFT nhỏ hơn 1,5 giây khi có dưới 100 kết nối đồng thời | Lab 1 | ADR-0003 | RAG Pipeline, Embedding Model, LLM | Lab 5 Capacity Estimation; C4 Level 2–3 |
 | Bảo mật: ngăn chặn tiết lộ dữ liệu trái phép | Lab 1 | ADR-0002 | Backend, Security Layer, Retrieval Pipeline | C4 Level 3; Multi-Agent Guardrails |
 | Khả dụng: chuyển sang mô hình dự phòng trong vòng 5 giây khi LLM chính mất kết nối | Lab 1 | ADR-0004 | LLM, Fallback Model | LLM Failure Sequence |
@@ -378,8 +379,8 @@ Các liên kết sơ đồ cần được đối chiếu với tên component th
 
 ## Appendix A. Review and Change Log
 
-| Phiên bản | Thay đổi | Người kiểm tra |
-|---|---|---|
-| 0.1 | Tạo khung SAD và ma trận truy vết | [CẦN BỔ SUNG] |
+| Phiên bản | Thay đổi                          | Người kiểm tra |
+|-----------|-----------------------------------|----------------|
+| 0.1       | Tạo khung SAD và ma trận truy vết | [CẦN BỔ SUNG]  |
 
 <!-- SV sửa: Các mục trong bản nháp được đối chiếu với sản phẩm Lab 1–6 trước khi hoàn thiện. Các nội dung chưa có bằng chứng được giữ dấu [CẦN BỔ SUNG], không tự suy đoán. -->

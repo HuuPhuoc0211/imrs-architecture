@@ -9,7 +9,7 @@ The architectural drivers are divided into three groups: functional requirements
 ## 2. Architectural Drivers Table
 
 | ID | Group | Description | Related ASR / Constraint from Lab 1 | Priority | Source |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | FR-01 | Functional | Ingest and manage approximately 5,000 internal PDF documents. | RAG feature context | High | AI đề xuất – giữ nguyên |
 | FR-02 | Functional | Extract text, split documents into chunks, and generate embeddings. | RAG feature context | High | AI đề xuất – giữ nguyên |
 | FR-03 | Functional | Retrieve relevant document chunks using Cosine Similarity. | RAG feature context | High | AI đề xuất – giữ nguyên |
@@ -36,6 +36,7 @@ All data processing must remain inside the hospital network to satisfy the syste
 ## 4. Conclusion
 
 The identified architectural drivers provide the foundation for comparing architectural design alternatives in the next task.
+
 ## Nhiệm vụ 2. So sánh phương án thiết kế và kiểm chứng
 
 ### 2.1. Tiêu chí đánh giá
@@ -52,7 +53,7 @@ Các phương án được đánh giá dựa trên 6 tiêu chí liên quan trự
 ### 2.2. D1 – Lựa chọn kho lưu trữ vector
 
 | Tiêu chí | Qdrant tự triển khai nội bộ | pgvector trên PostgreSQL sẵn có | Vector DB cloud managed |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Độ trễ | Có thể tối ưu riêng cho truy vấn vector; cần kiểm thử trên hạ tầng thực tế | Thuận lợi khi dữ liệu và nghiệp vụ đã nằm trong PostgreSQL; hiệu năng phụ thuộc cấu hình và chỉ mục | Có thể có độ trễ mạng khi kết nối ra ngoài; phụ thuộc nhà cung cấp và vị trí dịch vụ |
 | Bảo mật | Dữ liệu có thể lưu trong mạng nội bộ; phải cấu hình xác thực, mã hóa và giới hạn truy cập | Có thể tận dụng cơ chế bảo mật và phân quyền của PostgreSQL hiện có | Dữ liệu được gửi tới hạ tầng nhà cung cấp nếu sử dụng dịch vụ cloud bên ngoài |
 | Chi phí | Có chi phí máy chủ, lưu trữ và nhân lực vận hành; phần mềm có thể tự triển khai | Có lợi thế nếu bệnh viện đã có PostgreSQL, giảm nhu cầu vận hành thêm một hệ quản trị riêng | Có chi phí dịch vụ định kỳ, phụ thuộc gói và mức sử dụng |
@@ -67,7 +68,7 @@ pgvector là phương án thay thế hợp lý nếu bệnh viện muốn tận 
 ### 2.3. D2 – Lựa chọn dịch vụ embedding
 
 | Tiêu chí | Mô hình embedding mã nguồn mở chạy nội bộ | API embedding của nhà cung cấp cloud |
-|---|---|---|
+| --- | --- | --- |
 | Độ trễ | Không cần gửi yêu cầu qua Internet; tốc độ phụ thuộc GPU, mô hình và tải hệ thống | Phụ thuộc kết nối mạng, thời gian phản hồi API và giới hạn dịch vụ |
 | Bảo mật | Nội dung tài liệu và câu hỏi có thể được xử lý trong mạng nội bộ | Nội dung gửi lên API bên ngoài có thể rời khỏi mạng bệnh viện |
 | Chi phí | Có chi phí phần cứng và vận hành; có thể tận dụng hạ tầng GPU hiện có | Có thể tính phí theo lượng văn bản hoặc số lần gọi API |
@@ -82,7 +83,7 @@ Cần lưu ý rằng khi thay đổi mô hình embedding, hệ thống có thể
 ### 2.4. D3 – Lựa chọn cơ chế phân quyền truy xuất
 
 | Tiêu chí | Pre-filter – lọc metadata trong truy vấn vector | Post-filter – lọc sau khi truy xuất | Tách collection riêng theo vai trò |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Độ trễ | Có thể giảm số kết quả không hợp lệ cần xử lý; hiệu năng phụ thuộc cách lập chỉ mục và bộ lọc | Có thể phải truy xuất thêm rồi mới loại kết quả không có quyền | Có thể truy vấn trực tiếp collection phù hợp nhưng phải quản lý nhiều collection |
 | Bảo mật | Tốt hơn nếu backend xác định quyền và áp dụng bộ lọc trước khi trả kết quả | Rủi ro cao hơn vì kết quả chưa được kiểm tra quyền đã đi qua tầng ứng dụng | Có thể cô lập dữ liệu theo vai trò tốt hơn, nhưng phải kiểm soát việc gán dữ liệu vào collection |
 | Chi phí | Không cần nhân bản toàn bộ dữ liệu theo từng vai trò | Cần xử lý và loại bỏ kết quả không hợp lệ sau truy xuất | Có thể phát sinh chi phí lưu trữ và đồng bộ dữ liệu |
@@ -93,6 +94,7 @@ Cần lưu ý rằng khi thay đổi mô hình embedding, hệ thống có thể
 **Đánh giá và lựa chọn:** Chọn pre-filter. Backend phải xác định vai trò người dùng từ phiên đăng nhập đã được xác thực, sau đó tạo điều kiện lọc metadata trước khi thực hiện truy vấn vector.
 
 Ví dụ:
+
 - Bác sĩ được truy xuất tài liệu `clinical_protocol` và `patient_guidance`.
 - Bệnh nhân chỉ được truy xuất tài liệu `patient_guidance`.
 
@@ -103,7 +105,7 @@ Tách collection riêng theo vai trò là phương án có thể cân nhắc n�
 ### 2.5. Kết luận lựa chọn kiến trúc
 
 | Điểm quyết định | Phương án được chọn | Lý do chính |
-|---|---|---|
+| --- | --- | --- |
 | D1 – Kho lưu trữ vector | Qdrant tự triển khai nội bộ | Hỗ trợ tìm kiếm vector và lọc metadata, đồng thời có thể triển khai trong mạng bệnh viện |
 | D2 – Dịch vụ embedding | Mô hình mã nguồn mở đa ngôn ngữ chạy nội bộ | Không phải gửi nội dung tài liệu y tế ra dịch vụ bên ngoài |
 | D3 – Phân quyền truy xuất | Pre-filter | Loại tài liệu không có quyền ngay trong bước truy vấn, giảm nguy cơ dữ liệu không hợp lệ đi tiếp đến LLM |
@@ -113,7 +115,7 @@ Như vậy, kiến trúc được chọn ưu tiên bảo mật dữ liệu y t�
 ### 2.6. Kiểm chứng các khẳng định kỹ thuật
 
 | STT | Khẳng định cần kiểm chứng | Nguồn kiểm chứng | Kết quả | Nhận xét |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 1 | Qdrant hỗ trợ lọc theo payload/metadata trong quá trình tìm kiếm vector | Tài liệu chính thức Qdrant – Filtering | **Đúng** | Qdrant cho phép đặt điều kiện lọc trên payload khi tìm kiếm hoặc truy xuất điểm dữ liệu |
 | 2 | pgvector hỗ trợ tìm kiếm vector kết hợp điều kiện `WHERE` | README chính thức của pgvector | **Đúng** | README có ví dụ truy vấn vector kết hợp `WHERE category_id = ...` |
 | 3 | Với chỉ mục gần đúng HNSW của pgvector, điều kiện lọc có thể được áp dụng sau khi quét chỉ mục và làm kết quả trả về ít hơn số lượng yêu cầu | README chính thức của pgvector – Filtering | **Đúng** | Tài liệu mô tả trường hợp chỉ một phần kết quả vượt qua điều kiện lọc và giới thiệu iterative index scans để quét thêm |
@@ -149,7 +151,7 @@ Trong báo cáo này, phương án cloud được đánh dấu là không phù h
 
 ### 2.10. Tài liệu tham khảo kỹ thuật
 
-1. Qdrant Documentation – Filtering: https://qdrant.tech/documentation/search/filtering/
-2. Qdrant Documentation – Installation: https://qdrant.tech/documentation/operations/installation/
-3. pgvector – Official README: https://github.com/pgvector/pgvector
-4. Sentence Transformers – Official Documentation: https://www.sbert.net/README.html
+1. Qdrant Documentation – Filtering: <https://qdrant.tech/documentation/search/filtering/>
+2. Qdrant Documentation – Installation: <https://qdrant.tech/documentation/operations/installation/>
+3. pgvector – Official README: <https://github.com/pgvector/pgvector>
+4. Sentence Transformers – Official Documentation: <https://www.sbert.net/README.html>
