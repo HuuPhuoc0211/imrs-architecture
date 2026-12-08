@@ -25,7 +25,7 @@ Lựa chọn cơ chế quản lý vòng đời AI với các nguyên tắc:
 7. Ghi lại lịch sử thay đổi, kết quả đánh giá, người phê duyệt và sự kiện rollback để phục vụ audit.
 8. Việc chuyển sang mô hình dự phòng phải được kiểm thử để xác nhận đáp ứng yêu cầu thời gian chuyển đổi trong vòng 5 giây.
 
-## Impact
+## Consequences
 
 ### Positive
 
