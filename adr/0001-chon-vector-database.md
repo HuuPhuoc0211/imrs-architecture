@@ -23,14 +23,14 @@ Vector Database cần đáp ứng các yêu cầu:
 
 Chọn **Qdrant** làm Vector Database cho hệ thống IMRS.
 
-Qdrant được triển khai self-hosted bên trong mạng nội bộ bệnh viện.
+Qdrant được triển khai theo mô hình self-hosted bên trong mạng nội bộ bệnh viện.
 
 Các vector embedding được lưu cùng metadata như:
 
-- document_id
-- document_type
-- allowed_role
-- source_file
+- `document_id`
+- `document_type`
+- `allowed_role`
+- `source_file`
 
 Khi bác sĩ gửi câu hỏi, hệ thống thực hiện tìm kiếm vector và lọc tài liệu theo quyền đã được xác thực ở phía máy chủ.
 
@@ -38,40 +38,46 @@ Khi bác sĩ gửi câu hỏi, hệ thống thực hiện tìm kiếm vector và
 
 ### 4.1 Qdrant
 
-Ưu điểm:
+**Ưu điểm:**
+
 - Hỗ trợ tìm kiếm vector hiệu quả.
 - Hỗ trợ lọc dữ liệu bằng metadata.
 - Có thể triển khai nội bộ.
 - Phù hợp với kiến trúc RAG.
 
-Nhược điểm:
+**Nhược điểm:**
+
 - Cần quản lý và bảo trì một dịch vụ riêng.
 - Cần cấu hình backup và giám sát hoạt động.
 
 ### 4.2 PostgreSQL with pgvector
 
-Ưu điểm:
+**Ưu điểm:**
+
 - Có thể lưu vector cùng dữ liệu quan hệ.
 - Tận dụng hệ thống PostgreSQL hiện có.
 - Hỗ trợ tìm kiếm vector và điều kiện lọc.
 
-Nhược điểm:
+**Nhược điểm:**
+
 - Cần quản lý hiệu năng truy vấn vector và chỉ mục khi dữ liệu tăng.
 - Có thể làm tăng tải trên hệ thống cơ sở dữ liệu đang phục vụ nghiệp vụ chính.
 
-Lý do không chọn: Ưu tiên tách riêng chức năng tìm kiếm vector để dễ quản lý và tối ưu độc lập.
+**Lý do không chọn:** Ưu tiên tách riêng chức năng tìm kiếm vector để dễ quản lý và tối ưu độc lập.
 
 ### 4.3 Managed Cloud Vector Database
 
-Ưu điểm:
+**Ưu điểm:**
+
 - Giảm công việc quản trị hạ tầng.
 - Có khả năng mở rộng dịch vụ.
 
-Nhược điểm:
-- Phụ thuộc vào nhà cung cấp bên ngoài.
-- Có nguy cơ vi phạm yêu cầu dữ liệu y tế phải được xử lý trong mạng nội bộ nếu gửi dữ liệu ra dịch vụ cloud.
+**Nhược điểm:**
 
-Lý do không chọn: Không phù hợp với yêu cầu bảo mật và triển khai nội bộ của bệnh viện.
+- Phụ thuộc vào nhà cung cấp bên ngoài.
+- Có nguy cơ không đáp ứng yêu cầu bảo mật nếu dữ liệu y tế được gửi ra dịch vụ cloud bên ngoài mạng nội bộ.
+
+**Lý do không chọn:** Không phù hợp với yêu cầu bảo mật và triển khai nội bộ của bệnh viện.
 
 ## 5. Consequences
 
@@ -79,7 +85,7 @@ Lý do không chọn: Không phù hợp với yêu cầu bảo mật và triển
 
 - Đáp ứng chức năng lưu trữ và tìm kiếm vector cho RAG.
 - Hỗ trợ lọc tài liệu dựa trên metadata và quyền truy cập.
-- Có thể triển khai hoàn toàn trong mạng nội bộ.
+- Có thể triển khai trong mạng nội bộ.
 - Tách biệt việc tìm kiếm vector khỏi cơ sở dữ liệu nghiệp vụ.
 
 ### Negative Consequences
@@ -94,6 +100,6 @@ Qdrant được lựa chọn vì phù hợp với yêu cầu tìm kiếm ngữ n
 
 ## 6. References
 
-- Qdrant Documentation: https://qdrant.tech/documentation/
-- Qdrant Filtering: https://qdrant.tech/documentation/concepts/filtering/
-- pgvector: https://github.com/pgvector/pgvector
+- Qdrant Documentation: <https://qdrant.tech/documentation/>
+- Qdrant Filtering: <https://qdrant.tech/documentation/concepts/filtering/>
+- pgvector: <https://github.com/pgvector/pgvector>
