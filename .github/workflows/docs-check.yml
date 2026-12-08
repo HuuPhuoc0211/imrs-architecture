@@ -38,10 +38,10 @@ jobs:
             echo "Checking $file"
 
             grep -qi '^# ADR-' "$file"
-            grep -qi '^## Status' "$file"
-            grep -qi '^## Context' "$file"
-            grep -qi '^## Decision' "$file"
-            grep -qi '^## Consequences' "$file"
+            grep -qiE '^##[[:space:]]+([0-9]+[.]?[[:space:]]+)?Status([[:space:]]|$)' "$file"
+            grep -qiE '^##[[:space:]]+([0-9]+[.]?[[:space:]]+)?Context([[:space:]]|$)' "$file"
+            grep -qiE '^##[[:space:]]+([0-9]+[.]?[[:space:]]+)?Decision([[:space:]]|$)' "$file"
+            grep -qiE '^##[[:space:]]+([0-9]+[.]?[[:space:]]+)?Consequences([[:space:]]|$)' "$file"
           done
 
           echo "All ADR files have the required structure."
